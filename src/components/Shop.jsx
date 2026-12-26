@@ -103,7 +103,7 @@ const Shop = ({ category, search }) => {
 
   return (
     <div className="w-full min-h-screen relative overflow-y-auto py-5 mx-auto flex flex-col">
-     
+
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-4 z-10">
         {filteredProducts.length != 0 ? filteredProducts.map(product => (
           product.disponible ? (

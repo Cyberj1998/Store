@@ -1,0 +1,2961 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  3dIcons/
+    3dRender-Icon-1.png
+    3dRender-Icon-2.png
+    3dRender-Icon-3.png
+    3dRender-Icon-4.png
+    3dRender-Icon-5.png
+  models/
+    Girl.glb
+    Guy.glb
+  _redirects
+  logo-3d.png
+  vite.svg
+src/
+  assets/
+    animations/
+      idle.fbx
+    images/
+      CategoryCards/
+        categoryCardAseo.png
+        categoryCardBebidas.png
+        categoryCardConfituras.png
+        categoryCardMicelaneas.png
+      promos/
+        banner-1-low-size.png
+        banner-2-low-size.png
+        banner-3-low-size.png
+      backgroundPopularCard.jpg
+      blob.svg
+      burgerMenu.png
+      cart.png
+      contact.svg
+      delete.png
+      hand.png
+      left.png
+      LoadingImage.png
+      location.svg
+      logo-3d.png
+      Minimalistic-icon-1.png
+      Minimalistic-icon-2.png
+      Minimalistic-icon-3.png
+      minus.png
+      plus.png
+      product.png
+      productGiveAwway.png
+      products.txt
+      right.png
+      search.png
+      shop.png
+      shopLogo.png
+      wave.svg
+      whiteWaves.svg
+    react.svg
+  components/
+    PlaneMaterials/
+      Geometry1.jsx
+      Geometry2.jsx
+      Geometry3.jsx
+      Geometry4.jsx
+      Geometry5.jsx
+    AdminPage.jsx
+    AuthForm.jsx
+    CardScene.jsx
+    Cart.jsx
+    CartCard.jsx
+    CategoryCard.jsx
+    Categorysection.jsx
+    CodeModal.jsx
+    DetailsPage.jsx
+    Footer.jsx
+    MainBanner.jsx
+    Marquee.jsx
+    Model1.jsx
+    Model2.jsx
+    MostPopular.jsx
+    NavBar.jsx
+    PopularCard.jsx
+    ProductCard.jsx
+    Scene.jsx
+    Search.jsx
+    Shop.jsx
+  constants/
+    products.js
+  store/
+    CartSlice.js
+  App.css
+  App.jsx
+  index.css
+  main.jsx
+.gitignore
+eslint.config.js
+index.html
+package.json
+README.md
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/components/CategoryCard.jsx">
+import { useState } from "react"
+
+const CategoryCard = ({ name, image, active, id }) => {
+
+  //--------------------------------------
+
+  return (
+    <div className={`cursor-pointer border-2 border-purple-500 z-5 shrink-0 h-fit transition-all duration-500 relative flex  ${active === id ? '-mt-20' : ''}`}>
+      <img 
+        className={`h-90 w-90 block transition-all duration-300 rotate-y-40 object-fit: contain`}
+        src={image}
+        alt="categoria" 
+      />
+    </div>
+  )
+}
+
+export default CategoryCard
+</file>
+
+<file path="src/components/Categorysection.jsx">
+import { useState } from "react";
+import { Swiper, SwiperSlide } from 'swiper/react';
+import CategoryCard from "./categoryCard";
+import CategoryCardAseo from '../assets/images/CategoryCards/categoryCardAseo.png';
+import CategoryCardBebidas from '../assets/images/CategoryCards/categoryCardBebidas.png';
+import CategoryCardConfituras from '../assets/images/CategoryCards/categoryCardConfituras.png';
+import CategoryCardMicelaneas from '../assets/images/CategoryCards/categoryCardMicelaneas.png';
+
+//-------------------------- Import Swiper core and required modules
+import 'swiper/css';
+import 'swiper/css/effect-coverflow';
+import 'swiper/css/navigation';
+
+import { EffectCoverflow, Navigation } from 'swiper/modules';
+
+const Categorysection = () => {
+  const categoriesArray = [
+    { id: 0, name: 'aseo', image: CategoryCardAseo },
+    { id: 1, name: 'bebidas', image: CategoryCardBebidas },
+    { id: 2, name: 'confituras', image: CategoryCardConfituras },
+    { id: 3, name: 'micelaneas', image: CategoryCardMicelaneas },
+  ];
+
+  // State to store the active slide index
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleSlideChange = (swiper) => {
+    setActiveIndex(swiper.activeIndex);
+  };
+
+  return (
+    <div className="bg-gray-200 h-100 w-full flex flex-row justify-center items-center relative py-8">
+
+      <Swiper
+        effect={"coverflow"}
+        grabCursor={true}
+        centeredSlides={true}
+        slidesPerView={3}
+        spaceBetween={10}
+        coverflowEffect={{
+          rotate: 50,
+          stretch: 0,
+          depth: 100,
+          modifier: 1,
+          slideShadows: false, 
+        }}
+        navigation={{
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        }}
+        modules={[EffectCoverflow, Navigation]}
+        className="mySwiper w-4/5"
+        onSlideChange={handleSlideChange} 
+        initialSlide={0} 
+      >
+        {categoriesArray.map((category) => (
+          <SwiperSlide key={category.id} className="category-swiper-slide"> 
+            <CategoryCard
+              name={category.name}
+              image={category.image}
+            />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+
+      <div className="swiper-button-prev absolute left-2 top-1/2 -translate-y-1/2 z-10 cursor-pointer">
+      </div>
+      <div className="swiper-button-next absolute right-2 top-1/2 -translate-y-1/2 z-10 cursor-pointer">
+      </div>
+
+    </div>
+  );
+};
+
+export default Categorysection;
+</file>
+
+<file path="public/_redirects">
+/*    /index.html   200
+</file>
+
+<file path="public/vite.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="31.88" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 257"><defs><linearGradient id="IconifyId1813088fe1fbc01fb466" x1="-.828%" x2="57.636%" y1="7.652%" y2="78.411%"><stop offset="0%" stop-color="#41D1FF"></stop><stop offset="100%" stop-color="#BD34FE"></stop></linearGradient><linearGradient id="IconifyId1813088fe1fbc01fb467" x1="43.376%" x2="50.316%" y1="2.242%" y2="89.03%"><stop offset="0%" stop-color="#FFEA83"></stop><stop offset="8.333%" stop-color="#FFDD35"></stop><stop offset="100%" stop-color="#FFA800"></stop></linearGradient></defs><path fill="url(#IconifyId1813088fe1fbc01fb466)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62Z"></path><path fill="url(#IconifyId1813088fe1fbc01fb467)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028l72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113Z"></path></svg>
+</file>
+
+<file path="src/assets/images/blob.svg">
+<?xml version="1.0" standalone="no"?>
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#FFFFFF" d="M29.5,-19.5C45.7,-3.2,71.4,9.5,73.8,23.9C76.1,38.3,55,54.3,34.5,59.7C13.9,65,-6.1,59.6,-24.9,50.9C-43.8,42.1,-61.5,30.1,-66.9,13.4C-72.2,-3.4,-65.1,-24.9,-51.9,-40.5C-38.7,-56.1,-19.4,-65.9,-6.4,-60.9C6.6,-55.8,13.3,-35.9,29.5,-19.5Z" transform="translate(100 100)" />
+</svg>
+</file>
+
+<file path="src/assets/images/contact.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+	<path fill="currentColor" fill-rule="evenodd" d="M12 1.25c5.937 0 10.75 4.813 10.75 10.75S17.937 22.75 12 22.75c-1.86 0-3.61-.473-5.137-1.305l-4.74.795a.75.75 0 0 1-.865-.852l.8-5.29A10.7 10.7 0 0 1 1.25 12C1.25 6.063 6.063 1.25 12 1.25M7.943 6.7c-.735 0-1.344.62-1.23 1.386c.216 1.436.854 4.082 2.752 5.994c1.984 1.999 4.823 2.854 6.36 3.191c.796.175 1.475-.455 1.475-1.232v-1.824a.3.3 0 0 0-.192-.28l-1.96-.753a.3.3 0 0 0-.166-.014l-1.977.386c-1.275-.66-2.047-1.4-2.51-2.515l.372-2.015a.3.3 0 0 0-.014-.16l-.735-1.969a.3.3 0 0 0-.28-.195z" clip-rule="evenodd" />
+</svg>
+</file>
+
+<file path="src/assets/images/location.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+	<path fill="currentColor" d="M13.413 11.413Q14 10.825 14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12t1.413-.587M12 22q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22" />
+</svg>
+</file>
+
+<file path="src/assets/images/products.txt">
+Kits Solares
+Smartphones
+Accesorios
+
+Combo Solar Básico 1kW 
+450 USD
+Kits Solares
+Inversor 1000W onda modificada + batería AGM 100Ah. Ideal para pequeñas cargas.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044e25dae0/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Combo Solar Estándar 2kW
+780 USD
+Kits Solares
+Descripción: Inversor 2000W onda pura + batería LiFePO4 100Ah. Mayor eficiencia y duración.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044e25dae0/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Combo Solar Pro 3kW
+1,200 USD
+Kits Solares
+Inversor 3000W onda pura + batería de litio 200Ah. Para hogares y talleres.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044e25dae0/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Combo Solar Hogar 5kW
+1,950 USD
+Kits Solares
+Inversor 5000W onda pura + banco de baterías 400Ah. Cubre consumo diario de una casa.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044e25dae0/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Combo Solar Pro 10kW
+3,500 USD
+Kits Solares
+Inversor 10000W trifásico + rack de baterías 800Ah. Para negocios
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044e25dae0/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Funda Silicona Transparente
+8 USD
+Accesorios
+Funda suave y delgada, protege contra golpes y rayones. Compatible con la mayoría de modelos.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc0004431f1c9e/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Funda Deportiva 
+12 USD
+Accesorios
+Brazo ajustable para correr o hacer ejercicio. Incluye bolsillo para llaves.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044029850e/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Funda Antigolpes Reforzada
+15 USD
+Accesorios
+Doble capa con bordes elevados. Certificación militar. Protección máxima.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044d6bbb33/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Funda Billetera con Ranuras
+10 USD
+Accesorios
+Cuero sintético con 3 ranuras para tarjetas y soporte para ver videos.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044bc6d6e2/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Funda con Diseño Personalizado
+18 USD
+Accesorios
+Imprime tu foto o diseño favorito. Material resistente y colores vivos.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc0004441a6eb3/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+PhoneMax A10
+120 USD
+Smartphones
+Pantalla 6.5", 3GB RAM, 64GB almacenamiento. Batería 5000mAh. Cámara dual 13MP.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000448e6ab7c/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+TechWave Z20
+180 USD
+Smartphones
+4GB RAM, 128GB ROM, pantalla HD+. Cámara 48MP. Desbloqueo facial.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000441c03584/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+NovaPhone C3
+250 USD
+Smartphones
+6GB RAM, 256GB, pantalla AMOLED 6.7". Cámara triple 64MP. Carga rápida 33W.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc0004420410b9/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+GalaxyLite M15
+150 USD
+Smartphones
+3GB RAM, 64GB, batería 6000mAh. Procesador octa-core. Radio FM.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000441c03584/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+PixelPro X50
+320 USD
+Smartphones
+8GB RAM, 128GB, pantalla 90Hz. Cámara principal 108MP. Android 13.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000448e6ab7c/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+
+UltraPhone 200
+450 USD
+Smartphones
+12GB RAM, 256GB, pantalla 120Hz. Cámara cuádruple 108MP+8MP+5MP+2MP. Carga 65W.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000441c03584/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+GamerStorm G5
+280 USD
+Smartphones
+6GB RAM, 128GB, pantalla 6.8" 120Hz. Refrigeración líquida. Batería 5500mAh.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000441c03584/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+
+SlimEdge S9
+210 USD
+Smartphones
+4GB RAM, 64GB, diseño ultrafino 7mm. Cámara trasera 48MP + macro.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000441c03584/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+PowerMax P100
+160 USD
+Smartphones
+4GB RAM, 128GB, batería 7000mAh. Resistente al agua IP68. Linterna LED.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000441c03584/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+
+Cargador Rápido 33W USB-C
+15 USD
+Accesorios
+Carga hasta 50% en 30 min. Compatible con Qualcomm Quick Charge 4.0 y PD.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000442357bf5/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Cargador Rápido Doble Puerto 65W
+25 USD
+Accesorios
+Dos puertos USB-C (45W+20W). Carga laptop y celular simultáneamente.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000442357bf5/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+Cargador Inalámbrico Rápido 15W
+20 USD
+Accesorios
+Base con carga rápida Qi. Compatible con iPhone, Samsung y más. LED 
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc000442357bf5/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=adminindicador.
+
+
+USB 3.0 64GB
+12 USD
+Accesorios
+Velocidad de lectura 100MB/s. Carcasa metálica. Ideal para documentos y fotos.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044a6ea7f7/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+USB 3.1 128GB
+22 USD
+Accesorios
+ectura 200MB/s, escritura 60MB/s. Conector retráctil. Compatible USB-C y USB-A.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044a6ea7f7/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+
+
+USB 3.2 256GB
+35 USD
+Accesorios
+Alta velocidad 350MB/s. Diseño compacto con anilla para llavero. Resistente al agua.
+https://nyc.cloud.appwrite.io/v1/storage/buckets/69eb80d60032273ecc89/files/6a50e0bc00044a6ea7f7/view?project=69eb7dce000baa1aca45&impersonateuserid=&mode=admin
+</file>
+
+<file path="src/assets/images/wave.svg">
+<?xml version="1.0" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#4a4e65" fill-opacity="1" d="M0,224L34.3,197.3C68.6,171,137,117,206,128C274.3,139,343,213,411,256C480,299,549,309,617,298.7C685.7,288,754,256,823,202.7C891.4,149,960,75,1029,53.3C1097.1,32,1166,64,1234,69.3C1302.9,75,1371,53,1406,42.7L1440,32L1440,320L1405.7,320C1371.4,320,1303,320,1234,320C1165.7,320,1097,320,1029,320C960,320,891,320,823,320C754.3,320,686,320,617,320C548.6,320,480,320,411,320C342.9,320,274,320,206,320C137.1,320,69,320,34,320L0,320Z"></path></svg>
+</file>
+
+<file path="src/assets/images/whiteWaves.svg">
+<?xml version="1.0" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#ffffff" fill-opacity="1" d="M0,0L30,32C60,64,120,128,180,176C240,224,300,256,360,229.3C420,203,480,117,540,85.3C600,53,660,75,720,69.3C780,64,840,32,900,21.3C960,11,1020,21,1080,48C1140,75,1200,117,1260,160C1320,203,1380,245,1410,266.7L1440,288L1440,320L1410,320C1380,320,1320,320,1260,320C1200,320,1140,320,1080,320C1020,320,960,320,900,320C840,320,780,320,720,320C660,320,600,320,540,320C480,320,420,320,360,320C300,320,240,320,180,320C120,320,60,320,30,320L0,320Z"></path></svg>
+</file>
+
+<file path="src/assets/react.svg">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--logos" width="35.93" height="32" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228"><path fill="#00D8FF" d="M210.483 73.824a171.49 171.49 0 0 0-8.24-2.597c.465-1.9.893-3.777 1.273-5.621c6.238-30.281 2.16-54.676-11.769-62.708c-13.355-7.7-35.196.329-57.254 19.526a171.23 171.23 0 0 0-6.375 5.848a155.866 155.866 0 0 0-4.241-3.917C100.759 3.829 77.587-4.822 63.673 3.233C50.33 10.957 46.379 33.89 51.995 62.588a170.974 170.974 0 0 0 1.892 8.48c-3.28.932-6.445 1.924-9.474 2.98C17.309 83.498 0 98.307 0 113.668c0 15.865 18.582 31.778 46.812 41.427a145.52 145.52 0 0 0 6.921 2.165a167.467 167.467 0 0 0-2.01 9.138c-5.354 28.2-1.173 50.591 12.134 58.266c13.744 7.926 36.812-.22 59.273-19.855a145.567 145.567 0 0 0 5.342-4.923a168.064 168.064 0 0 0 6.92 6.314c21.758 18.722 43.246 26.282 56.54 18.586c13.731-7.949 18.194-32.003 12.4-61.268a145.016 145.016 0 0 0-1.535-6.842c1.62-.48 3.21-.974 4.76-1.488c29.348-9.723 48.443-25.443 48.443-41.52c0-15.417-17.868-30.326-45.517-39.844Zm-6.365 70.984c-1.4.463-2.836.91-4.3 1.345c-3.24-10.257-7.612-21.163-12.963-32.432c5.106-11 9.31-21.767 12.459-31.957c2.619.758 5.16 1.557 7.61 2.4c23.69 8.156 38.14 20.213 38.14 29.504c0 9.896-15.606 22.743-40.946 31.14Zm-10.514 20.834c2.562 12.94 2.927 24.64 1.23 33.787c-1.524 8.219-4.59 13.698-8.382 15.893c-8.067 4.67-25.32-1.4-43.927-17.412a156.726 156.726 0 0 1-6.437-5.87c7.214-7.889 14.423-17.06 21.459-27.246c12.376-1.098 24.068-2.894 34.671-5.345a134.17 134.17 0 0 1 1.386 6.193ZM87.276 214.515c-7.882 2.783-14.16 2.863-17.955.675c-8.075-4.657-11.432-22.636-6.853-46.752a156.923 156.923 0 0 1 1.869-8.499c10.486 2.32 22.093 3.988 34.498 4.994c7.084 9.967 14.501 19.128 21.976 27.15a134.668 134.668 0 0 1-4.877 4.492c-9.933 8.682-19.886 14.842-28.658 17.94ZM50.35 144.747c-12.483-4.267-22.792-9.812-29.858-15.863c-6.35-5.437-9.555-10.836-9.555-15.216c0-9.322 13.897-21.212 37.076-29.293c2.813-.98 5.757-1.905 8.812-2.773c3.204 10.42 7.406 21.315 12.477 32.332c-5.137 11.18-9.399 22.249-12.634 32.792a134.718 134.718 0 0 1-6.318-1.979Zm12.378-84.26c-4.811-24.587-1.616-43.134 6.425-47.789c8.564-4.958 27.502 2.111 47.463 19.835a144.318 144.318 0 0 1 3.841 3.545c-7.438 7.987-14.787 17.08-21.808 26.988c-12.04 1.116-23.565 2.908-34.161 5.309a160.342 160.342 0 0 1-1.76-7.887Zm110.427 27.268a347.8 347.8 0 0 0-7.785-12.803c8.168 1.033 15.994 2.404 23.343 4.08c-2.206 7.072-4.956 14.465-8.193 22.045a381.151 381.151 0 0 0-7.365-13.322Zm-45.032-43.861c5.044 5.465 10.096 11.566 15.065 18.186a322.04 322.04 0 0 0-30.257-.006c4.974-6.559 10.069-12.652 15.192-18.18ZM82.802 87.83a323.167 323.167 0 0 0-7.227 13.238c-3.184-7.553-5.909-14.98-8.134-22.152c7.304-1.634 15.093-2.97 23.209-3.984a321.524 321.524 0 0 0-7.848 12.897Zm8.081 65.352c-8.385-.936-16.291-2.203-23.593-3.793c2.26-7.3 5.045-14.885 8.298-22.6a321.187 321.187 0 0 0 7.257 13.246c2.594 4.48 5.28 8.868 8.038 13.147Zm37.542 31.03c-5.184-5.592-10.354-11.779-15.403-18.433c4.902.192 9.899.29 14.978.29c5.218 0 10.376-.117 15.453-.343c-4.985 6.774-10.018 12.97-15.028 18.486Zm52.198-57.817c3.422 7.8 6.306 15.345 8.596 22.52c-7.422 1.694-15.436 3.058-23.88 4.071a382.417 382.417 0 0 0 7.859-13.026a347.403 347.403 0 0 0 7.425-13.565Zm-16.898 8.101a358.557 358.557 0 0 1-12.281 19.815a329.4 329.4 0 0 1-23.444.823c-7.967 0-15.716-.248-23.178-.732a310.202 310.202 0 0 1-12.513-19.846h.001a307.41 307.41 0 0 1-10.923-20.627a310.278 310.278 0 0 1 10.89-20.637l-.001.001a307.318 307.318 0 0 1 12.413-19.761c7.613-.576 15.42-.876 23.31-.876H128c7.926 0 15.743.303 23.354.883a329.357 329.357 0 0 1 12.335 19.695a358.489 358.489 0 0 1 11.036 20.54a329.472 329.472 0 0 1-11 20.722Zm22.56-122.124c8.572 4.944 11.906 24.881 6.52 51.026c-.344 1.668-.73 3.367-1.15 5.09c-10.622-2.452-22.155-4.275-34.23-5.408c-7.034-10.017-14.323-19.124-21.64-27.008a160.789 160.789 0 0 1 5.888-5.4c18.9-16.447 36.564-22.941 44.612-18.3ZM128 90.808c12.625 0 22.86 10.235 22.86 22.86s-10.235 22.86-22.86 22.86s-22.86-10.235-22.86-22.86s10.235-22.86 22.86-22.86Z"></path></svg>
+</file>
+
+<file path="src/components/PlaneMaterials/Geometry1.jsx">
+import React, { useState, useEffect } from 'react'
+import { useLoader } from '@react-three/fiber';
+import { TextureLoader } from 'three';
+
+const Geometry1 = () => {
+
+   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  
+    // 3. Set up an event listener to update the state on resize
+    useEffect(() => {
+      const handleResize = () => setWindowWidth(window.innerWidth);
+  
+      window.addEventListener('resize', handleResize);
+  
+      // Cleanup listener when component unmounts
+      return () => window.removeEventListener('resize', handleResize);
+    }, []);
+  
+    // 4. Derived values (these will now recalculate every time windowWidth changes)
+    const adjustScreenForGeometry = () => {
+      if (windowWidth < 768) {
+        return [1.5, 2, 0];
+      }
+      return [2, 2.5, 0];
+    };
+  
+    const ModelPosition = adjustScreenForGeometry();
+
+  //------------------adjust for screen width
+  const screenWidth = window.innerWidth
+  const width = screenWidth <= 768 ? 4 : 5 
+  const height = screenWidth <= 768 ? 4 : 5
+
+  const texture = useLoader(TextureLoader, '/3dIcons/3dRender-Icon-4.png');
+
+  return (
+    <group>
+      <mesh rotation={[0, 0, 0]} scale={0.5} position={ModelPosition} >
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial map={texture} transparent />
+      </mesh>
+    </group>
+  )
+}
+
+export default Geometry1
+</file>
+
+<file path="src/components/PlaneMaterials/Geometry2.jsx">
+import React, { useState, useEffect } from 'react'
+import { useLoader } from '@react-three/fiber';
+import { TextureLoader } from 'three';
+
+const Geometry2 = () => {
+
+ const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  // 3. Set up an event listener to update the state on resize
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup listener when component unmounts
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // 4. Derived values (these will now recalculate every time windowWidth changes)
+  const adjustScreenForGeometry = () => {
+    if (windowWidth < 768) {
+      return [-1.7, -0.8, .8];
+    }
+    return [-2, -0.8, 1];
+  };
+
+  const ModelPosition = adjustScreenForGeometry();
+
+  const screenWidth = window.innerWidth
+  const width = screenWidth <= 768 ? 4 : 5 
+  const height = screenWidth <= 768 ? 4 : 5
+
+  const texture = useLoader(TextureLoader, '/3dIcons/3dRender-Icon-1.png');
+
+  return (
+    <group>
+      <mesh rotation={[0, 0, 0]} scale={0.5} position={ModelPosition} >
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial map={texture} transparent />
+      </mesh>
+    </group>
+  )
+}
+
+export default Geometry2
+</file>
+
+<file path="src/components/PlaneMaterials/Geometry3.jsx">
+import React, { useState, useEffect } from 'react' // Added hooks
+import { useLoader } from '@react-three/fiber';
+import { TextureLoader } from 'three';
+
+const Geometry3 = () => {
+  // 1. Track window width in state to trigger re-renders on resize
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  // 2. Listen for window resize events
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // 3. Calculate position based on the current state
+  const adjustScreenForGeometry = () => {
+    if (windowWidth < 768) {
+      return [1, -1.7, -1];
+    }
+    return [1.5, -2.5, -1.5];
+  };
+
+  const ModelPosition = adjustScreenForGeometry();
+
+  // 4. Use the state variable for width/height calculations
+  const width = windowWidth <= 768 ? 4 : 5;
+  const height = windowWidth <= 768 ? 4 : 5;
+
+  const texture = useLoader(TextureLoader, '/3dIcons/3dRender-Icon-2.png');
+
+  return (
+    <group>
+      <mesh rotation={[0, 0, 0]} scale={0.5} position={ModelPosition}>
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial map={texture} transparent />
+      </mesh>
+    </group>
+  );
+};
+
+export default Geometry3;
+</file>
+
+<file path="src/components/PlaneMaterials/Geometry4.jsx">
+import React, { useState, useEffect } from 'react'
+import { useLoader } from '@react-three/fiber';
+import { TextureLoader } from 'three';
+
+const Geometry4 = () => {
+
+ const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  // 3. Set up an event listener to update the state on resize
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup listener when component unmounts
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // 4. Derived values (these will now recalculate every time windowWidth changes)
+  const adjustScreenForGeometry = () => {
+    if (windowWidth < 768) {
+      return [-1.5, 1, 1];
+    }
+    return [-2, 1.2, 1.5];
+  };
+
+  const ModelPosition = adjustScreenForGeometry();
+
+  const screenWidth = window.innerWidth
+  const width = screenWidth <= 768 ? 4 : 5 
+  const height = screenWidth <= 768 ? 4 : 5
+
+  const texture = useLoader(TextureLoader, '/3dIcons/3dRender-Icon-3.png');
+
+  return (
+    <group>
+      <mesh rotation={[0, 0, 0]} scale={0.5} position={ModelPosition} >
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial map={texture} transparent />
+      </mesh>
+    </group>
+  )
+}
+
+export default Geometry4
+</file>
+
+<file path="src/components/PlaneMaterials/Geometry5.jsx">
+import React, { useState, useEffect } from 'react' // 1. Import hooks
+import { useLoader } from '@react-three/fiber';
+import { TextureLoader } from 'three';
+
+const Geometry5 = () => {
+  // 2. Use state to store the width so React triggers a re-render when it changes
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  // 3. Set up an event listener to update the state on resize
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup listener when component unmounts
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // 4. Derived values (these will now recalculate every time windowWidth changes)
+  const adjustScreenForGeometry = () => {
+    if (windowWidth < 768) {
+      return [1.3, 0, .8];
+    }
+    return [2, 0, 1];
+  };
+
+  const ModelPosition = adjustScreenForGeometry();
+  const width = windowWidth <= 768 ? 4 : 5;
+  const height = windowWidth <= 768 ? 4 : 5;
+
+  const texture = useLoader(TextureLoader, '/3dIcons/3dRender-Icon-5.png');
+
+  return (
+    <group>
+      <mesh rotation={[0, 0, 0]} scale={0.5} position={ModelPosition}>
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial map={texture} transparent />
+      </mesh>
+    </group>
+  );
+};
+
+export default Geometry5;
+</file>
+
+<file path="src/components/CardScene.jsx">
+import React from 'react'
+
+const CardScene = ({ card }) => {
+  return (
+    <div 
+      className='border border-indigo-500 bg-linear-to-r from-[#246ae3] to-[#8af7e1] w-full max-w-md min-h-25 rounded-3xl flex flex-row items-center p-4 shadow-lg transition-transform hover:scale-[1.02]'
+    >
+        {/* Icon Container */}
+        <div className='shrink-0 mr-4 bg-[#c4def9] rounded-full'>
+          <img 
+            src={card.icon} 
+            alt="icon"
+            className='h-16 w-16 sm:h-20 sm:w-20 object-contain' 
+          />
+        </div>
+
+        {/* Text Container */}
+        <div className='flex flex-col justify-center items-start overflow-hidden'>
+          <h3 className='text-lg sm:text-[20px] font-bold uppercase text-gray-700 leading-tight'>
+            {card.title}
+          </h3>
+          <p className='text-sm sm:text-base text-gray-800 line-clamp-2'>
+            {card.subtitle}
+          </p>
+        </div>
+    </div>
+  )
+}
+
+export default CardScene
+</file>
+
+<file path="src/components/DetailsPage.jsx">
+import React from 'react'
+import { useLocation } from 'react-router-dom'
+import useCartStore from '../store/CartSlice'
+import TestImage from '../assets/images/product.png'
+import CartIcon from '../assets/images/cart.png'
+import RightArrow from '../assets/images/right.png'
+import LeftArrow from '../assets/images/left.png'
+import { useState } from 'react'
+
+const DetailsPage = () => {
+  
+  const location = useLocation();
+  const product = location.state?.product;
+  const addToCart = useCartStore((state) => state.addToCart);
+
+  // Local quantity state
+  const [quantity, setQuantity] = useState(1);
+
+  const handleIncrease = () => setQuantity((prev) => prev + 1);
+  const handleDecrease = () => setQuantity((prev) => Math.max(1, prev - 1));
+
+  const handleAddToCart = () => {
+    if (product) {
+      addToCart(product, quantity);
+    }
+  };
+
+  return (
+    <div className='h-screen w-full flex justify-center items-center'>
+      <div className='border border-[#dcdcdc] h-[80%] max-md:h-[90%] w-[80%] max-md:w-[90%] rounded-2xl flex flex-row max-md:flex-col justify-center items-center'>
+        <div className='w-[50%] max-md:w-full h-full max-md:h-[50%] flex justify-center items-center'>
+          <img 
+            src={product?.image} 
+            alt="product image"
+            className='h-[80%] w-[80%]' 
+          />
+        </div>
+        <div className='w-[50%] max-md:w-full h-full max-md:h-[50%] flex flex-col justify-evenly items-center'>
+          <h3 className='text-[25px] font-semibold text-[#535353]'>{product?.name}</h3>
+          <h3 className='text-green-600 text-2xl font-semibold'>$: {product?.price}</h3>
+          <div className='m-2 h-15 w-[80%] flex flex-row justify-around items-center'>
+            <button 
+              className='cursor-pointer border rounded-full'
+              onClick={handleDecrease}
+            >
+              <img 
+                src={LeftArrow} 
+                alt="left"
+                className='h-15 w-15' 
+              />
+            </button>
+            <p className='text-[30px] font-semibold'>{quantity}</p>
+            <button 
+              className='cursor-pointer border rounded-full'
+              onClick={handleIncrease}
+            >
+              <img 
+                src={RightArrow} 
+                alt="right"
+                className='h-15 w-15' 
+              />
+            </button>
+          </div>
+          <button
+            onClick={handleAddToCart}
+            className="w-[80%] max-md:text-[12px] max-sm:text-[10px] h-12 flex justify-center items-center bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white rounded-xl font-medium max-md:font-sans shadow-md transition duration-500 active:scale-95 cursor-pointer"
+          >
+            Añadir al carrito
+            <img src={CartIcon} className="h-5 w-5 ml-2" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DetailsPage;
+</file>
+
+<file path="src/components/Model1.jsx">
+import React, { useRef, useEffect, useMemo } from 'react'
+import { useGLTF, useFBX, useAnimations } from '@react-three/drei'
+import idleAnimationFBX from '../assets/animations/idle.fbx'
+
+const Model1 = ({ animationName = 'idle', ...props }) => {
+  const group = useRef()
+
+  // 1. Load the Model
+  const { scene, nodes, materials } = useGLTF('/models/Guy.glb')
+
+  // 2. Load the FBX
+  const { animations: fbxAnimations } = useFBX(idleAnimationFBX)
+
+  // 3. Process animations safely
+  const processedAnimations = useMemo(() => {
+    const anims = [...fbxAnimations]
+    if (anims[0]) {
+      anims[0].name = animationName
+    }
+    return anims
+  }, [fbxAnimations, animationName])
+  
+  const { actions } = useAnimations(processedAnimations, group)
+
+  useEffect(() => {
+    const action = actions[animationName]
+    if (action) {
+      action.reset().fadeIn(0.5).play()
+    }
+    return () => {
+      action?.fadeOut(0.5)
+    }
+  }, [animationName, actions])
+
+  return (
+    <primitive 
+      object={scene} 
+      ref={group} 
+      {...props} 
+    />
+  )
+}
+
+useGLTF.preload('/models/Guy.glb')
+export default Model1
+</file>
+
+<file path="src/components/Model2.jsx">
+import React, { useRef, useEffect, useMemo } from 'react'
+import { useGLTF, useFBX, useAnimations } from '@react-three/drei'
+import idleAnimationFBX from '../assets/animations/idle.fbx'
+
+const Model2 = ({ animationName = 'idle', ...props }) => {
+  const group = useRef()
+
+  // 1. Load the Model
+  const { scene, nodes, materials } = useGLTF('/models/Girl.glb')
+
+  // 2. Load the FBX
+  const { animations: fbxAnimations } = useFBX(idleAnimationFBX)
+
+  // 3. Process animations safely
+  const processedAnimations = useMemo(() => {
+    const anims = [...fbxAnimations]
+    if (anims[0]) {
+      anims[0].name = animationName
+    }
+    return anims
+  }, [fbxAnimations, animationName])
+
+  // 4. Connect animations to the group ref
+  const { actions } = useAnimations(processedAnimations, group)
+
+  useEffect(() => {
+    const action = actions[animationName]
+    if (action) {
+      action.reset().fadeIn(0.5).play()
+    }
+    return () => {
+      action?.fadeOut(0.5)
+    }
+  }, [animationName, actions])
+
+  return (
+    <primitive 
+      object={scene} 
+      ref={group} 
+      {...props} 
+    />
+  )
+}
+
+useGLTF.preload('/models/Girl.glb')
+export default Model2
+</file>
+
+<file path="src/App.css">
+@import "tailwindcss";
+</file>
+
+<file path="src/main.jsx">
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+</file>
+
+<file path="eslint.config.js">
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        ecmaFeatures: { jsx: true },
+        sourceType: 'module',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+])
+</file>
+
+<file path="README.md">
+# React + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+</file>
+
+<file path="src/components/MostPopular.jsx">
+import React from 'react'
+import PopularCard from './PopularCard'
+import { useEffect } from 'react'
+import useCartStore from '../store/CartSlice'
+
+const MostPopular = ({handleCallPopulars}) => {
+
+  const popularProducts = useCartStore(state=>state.popularProducts)
+
+  useEffect(()=>{
+    handleCallPopulars()
+  },[])
+
+  return (
+    <div className='h-125 w-[90%] justify-self-center m-2 flex flex-col justify-center items-center'>
+      <h3 className='uppercase text-3xl max-md:text-[20px] font-bold text-[#535353]'>Productos mas <span className='text-transparent bg-clip-text bg-linear-to-r from-[#246ae3] to-[#8af7e1]'>Vendidos</span></h3>
+      <div className='h-full w-full flex flex-row justify-center items-center max-md:overflow-x-scroll max-md:justify-start'>
+        {popularProducts.map((product, index)=>(
+          <PopularCard 
+            key={index}
+            index={index}
+            product={product}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default MostPopular
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+</file>
+
+<file path="src/components/Marquee.jsx">
+import React from 'react'
+import Logo from '../assets/images/logo-3d.png'
+
+const Marquee = () => {
+  const phrases = ['Tu tienda online', 'rapida y segura', 'conecta con tu familia']
+
+  const MarqueeContent = () => (
+    <div className="shrink-0 flex flex-row items-center bg-[#4f83dd] whitespace-nowrap">
+      {phrases.map((phrase, i) => (
+        <React.Fragment key={i}>
+          <h3 className="text-[50px] p-0 m-0 font-extrabold leading-none uppercase text-[#eed7af] [text-box: trim-both_cap_alphabetic]">
+            {phrase}
+          </h3>
+          <img src={Logo} alt="logo" className="h-15 w-20 m-2 shrink-0" />
+        </React.Fragment>
+      ))}
+    </div>
+  )
+
+  return (
+    <div className="relative flex w-full items-center overflow-hidden select-none">
+      <div className="animate-marquee flex">
+        <MarqueeContent />
+        <MarqueeContent />
+      </div>
+    </div>
+  )
+}
+
+export default Marquee
+</file>
+
+<file path="src/index.css">
+@import "tailwindcss";
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+.animate-marquee {
+  animation-name: marquee;
+  animation-duration: 30s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Add this to your CSS file or use a <style> tag */
+@keyframes peekAndWave {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-50%) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(-50%) rotate(-20deg);
+  }
+  45% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  60% {
+    transform: translateX(-50%) rotate(-20deg);
+  }
+  75% {
+    transform: translateX(-50%) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+}
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+  assetsInclude: ['**/*.fbx'] ,
+  
+  server: {
+    host: true,
+  }
+
+})
+</file>
+
+<file path="src/components/AuthForm.jsx">
+import React, { useState, useEffect } from 'react';
+import { Client, Account, TablesDB } from 'appwrite';
+
+const ENDPOINT = import.meta.env.VITE_PUBLIC_ENDPOINT;
+const PROJECT_ID = import.meta.env.VITE_PUBLIC_PROJECT_ID;
+const DATABASE_ID = import.meta.env.VITE_PUBLIC_DATABASE_ID;
+
+const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+const tablesDB = new TablesDB(client);
+
+export const account = new Account(client);
+
+const AuthForm = ({ setAuthenticated }) => {
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false); // 🔹 Added missing state
+
+  //--------------------handle submit
+  const handleSubmit = async (e) => {
+    if (e) e.preventDefault();
+
+    try {
+      const response = await tablesDB.listRows(DATABASE_ID, "6aa94146000f6c4fa18b");
+      const users = response.rows;
+
+      const userExists = users.some(
+        (user) => user.email === email && user.password === password
+      );
+
+      if (userExists) {
+        setAuthenticated(true);
+      } else {
+        alert("El usuario no existe o las credenciales son incorrectas");
+      }
+
+    } catch (error) {
+      console.error("Error fetching users:", error);
+      alert("Hubo un error al conectar con la base de datos");
+    }
+  };
+
+  return (
+    <div className="flex flex-col w-full max-w-sm h-screen mx-auto p-8 bg-white rounded-2xl shadow-xl border border-gray-100">
+      <div className="mb-8 text-center">
+        <h2 className="text-2xl font-bold text-gray-800">Bienvenido</h2>
+        <p className="text-sm text-gray-500 mt-2">Inicia sesión para continuar</p>
+      </div>
+
+      <form className="space-y-5" onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-1.5 ml-1">
+            Usuario
+          </label>
+          <input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 outline-none"
+            required
+          />
+        </div>
+
+        <div>
+          <div className="flex justify-between items-center mb-1.5 ml-1">
+            <label htmlFor="password" className="text-sm font-semibold text-gray-700">
+              Contraseña
+            </label>
+          </div>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 outline-none"
+            required
+          />
+        </div>
+
+        {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+
+        <button
+          type="submit"
+          disabled={loading} // 🔹 Disable while loading
+          className="w-full py-3.5 px-4 cursor-pointer bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white font-bold rounded-xl shadow-md hover:shadow-lg transform active:scale-[0.98] transition-all duration-300 mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {loading ? 'Cargando...' : 'Iniciar Sesión'} {/* 🔹 Show loading text */}
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default AuthForm;
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo-3d.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Envios Placetas</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="src/components/MainBanner.jsx">
+import { useState, useEffect, useCallback } from 'react';
+import Banner from '../assets/images/promos/banner-1-low-size.png';
+import Banner2 from '../assets/images/promos/banner-2-low-size.png';
+import Banner3 from '../assets/images/promos/banner-3-low-size.png'
+import LeftArrow from '../assets/images/left.png';
+import RightArrow from '../assets/images/right.png';
+
+const MainBanner = () => {
+  const Banners = [Banner, Banner2, Banner3];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Auto-rotate every 8 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % Banners.length);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, [Banners.length]);
+
+  const goToPrev = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + Banners.length) % Banners.length);
+  }, [Banners.length]);
+
+  const goToNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % Banners.length);
+  }, [Banners.length]);
+
+  return (
+    <div className="relative w-[90%] h-70 max-md:h-50 justify-self-center m-5 rounded-2xl overflow-hidden">
+      {/* Slides container */}
+      <div
+        className="flex h-full transition-transform duration-500 ease-in-out"
+        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+      >
+        {Banners.map((banner, index) => (
+          <div key={index} className="w-full shrink-0 flex justify-center items-end overflow-hidden">
+            <img
+              src={banner}
+              alt={`promo-${index}`}
+              className="w-full h-full object-fill rounded-2xl"
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Left arrow */}
+      <button
+        onClick={goToPrev}
+        className="absolute left-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#2d2d2d29] hover:bg-[#2d2d2d50] flex justify-center items-center cursor-pointer transition-colors z-10"
+      >
+        <img src={LeftArrow} alt="arrow" className="h-8 w-8" />
+      </button>
+
+      {/* Right arrow */}
+      <button
+        onClick={goToNext}
+        className="absolute right-2 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-[#2d2d2d29] hover:bg-[#2d2d2d50] flex justify-center items-center cursor-pointer transition-colors z-10"
+      >
+        <img src={RightArrow} alt="arrow" className="h-8 w-8" />
+      </button>
+    </div>
+  );
+};
+
+export default MainBanner;
+</file>
+
+<file path="src/components/PopularCard.jsx">
+import React from 'react'
+import { Link } from 'react-router-dom'
+import CartIcon from '../assets/images/cart.png'
+import BottomWave from '../assets/images/whiteWaves.svg'
+import Blob from '../assets/images/blob.svg'
+import useCartStore from '../store/CartSlice'
+import Background from '../assets/images/backgroundPopularCard.jpg'
+
+const PopularCard = ({ index, product }) => {
+
+  const addToCart = useCartStore(state=>state.addToCart) 
+
+  return (
+    <div className={`w-70 max-md:w-55 relative h-auto bg-linear-to-tr from-[#5289e7] to-[#65f8d8] p-4 flex flex-col shrink-0 items-center gap-4 rounded-3xl m-3 border border-gray-300 shadow-md hover:shadow-xl transition-shadow duration-300 ${index === 1 ? '-mt-5' : ''}`}>
+      <img 
+        src={BottomWave}
+        className='absolute bottom-0 h-30 object-cover z-10' 
+        alt="bottom waves" 
+      />
+      <img 
+        src={Background} 
+        alt="background"
+        className='absolute object-cover h-full w-full rounded-2xl top-0 left-0 opacity-35' 
+      />
+      <Link
+        to={'/details'}
+        state={{product}}
+        className='z-10 relative flex justify-center items-center'
+      >
+        <img 
+          src={Blob}
+          alt="blob"
+          className='absolute -z-10' 
+        />
+        <img 
+          src={product.image}
+          className="h-50 w-50 max-md:h-40 max-md:w-40 rounded-2xl z-50"
+          alt="product image" 
+        />
+      </Link>
+      <div className="flex flex-col gap-3 w-full text-center max-md:text-left z-10">
+        <h3 className="text-2xl max-md:text-[25px] font-semibold text-white truncate">{product.name}</h3>
+        <span className="text-[12px] text-[#c9c9c9]">{product.category}</span>
+        <span className="text-[25px] font-bold text-green-400">${product.price}</span>
+      </div>
+      <button
+        onClick={() => addToCart(product)}
+        className="w-full border-white z-55 flex justify-center items-center bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white py-3 rounded-xl font-medium shadow-md transition duration-500 active:scale-95 cursor-pointer"
+      >
+        Añadir al carrito
+        <img src={CartIcon} className="h-5 w-5" />
+        </button>
+    </div>
+  )
+}
+
+
+
+export default PopularCard
+</file>
+
+<file path="src/components/CartCard.jsx">
+import Minus from '../assets/images/minus.png'
+import Plus from '../assets/images/plus.png'
+import Delete from '../assets/images/delete.png'
+import useCartStore from '../store/CartSlice'
+
+const CartCard = ({ item }) => {
+
+  const increaseQuantity = useCartStore(state=>state.increaseQuantity)
+  const decreaseQuantity = useCartStore(state=>state.decreaseQuantity)
+  const removeFromCart = useCartStore(state=>state.removeFromCart)
+
+  return (  
+    <div className="rounded-2xl bg-white flex items-center justify-between p-4 m-2 w-[90%] max-w-[90%] max-md:h-50 relative shrink-0 border border-gray-300 shadow-md hover:shadow-xl transition-shadow duration-300">
+      <div className="flex flex-col items-center justify-center gap-2">
+        <img 
+          src={item.image} 
+          alt="product image" 
+          className="h-24 w-24 max-md:h-16 max-md:w-16 object-contain"
+        />
+        <p className="text-sm max-md:text-xs font-semibold text-center">
+          {item.name}
+        </p>
+      </div>
+
+      <div className="flex borde-2 border-blue-600 w-50 items-center justify-evenly max-md:w-[40%] gap-2">
+        <button onClick={() => decreaseQuantity(item.$id)} aria-label="decrease quantity">
+          <img 
+            src={Minus} 
+            alt="minus" 
+            className="bg-[#424242] rounded-full h-10 max-md:h-8 w-10 max-md:w-8 cursor-pointer p-1"
+          />
+        </button>
+        <p className="text-2xl max-md:text-xl font-semibold">{item.quantity}</p>
+        <button onClick={() => increaseQuantity(item.$id)} aria-label="increase quantity">
+          <img 
+            src={Plus} 
+            alt="plus" 
+            className="bg-[#424242] rounded-full h-10 max-md:h-8 w-10 max-md:w-8 cursor-pointer p-1"
+          />
+        </button>
+      </div>
+
+      <p className="text-lg max-md:text-sm font-semibold mr-12">
+        ${item.price}
+      </p>
+
+      <button 
+        onClick={() => removeFromCart(item.$id)} 
+        className="absolute top-2 right-2 cursor-pointer"
+        aria-label="remove item"
+      >
+        <img 
+          src={Delete} 
+          alt="delete" 
+          className="h-8 w-8 bg-black rounded-full p-1"
+        />
+      </button>
+    </div>
+  )
+}
+
+export default CartCard
+</file>
+
+<file path="src/components/CodeModal.jsx">
+import React from 'react'
+import useCartStore from '../store/CartSlice'
+
+const CodeModal = ({ total, code, setModalCode }) => {
+
+  const clearCart = useCartStore(state=>state.clearCart)   
+
+  const handleModalCode = () => {
+    setModalCode(prev => !prev)
+    clearCart()
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
+      <div className="relative w-[90%] max-w-md bg-white rounded-2xl shadow-2xl p-8 animate-in fade-in zoom-in duration-200">
+        {/* Close button */}
+        <button
+          onClick={()=>handleModalCode()}
+          className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        {/* Header */}
+        <div className="mb-6">
+          <div className="flex items-center gap-2 mb-1">
+            <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
+            <h2 className="text-xl font-bold text-gray-900">Transferencia bancaria</h2>
+          </div>
+          <p className="text-sm text-gray-500 mt-1">
+            Complete el pago para confirmar su orden
+          </p>
+        </div>
+
+        {/* Payment details */}
+        <div className="space-y-4 mb-6">
+          <div className="bg-linear-to-r from-blue-50 to-indigo-50 rounded-xl p-4">
+            <p className="text-sm text-gray-600 mb-1">Total a pagar</p>
+            <p className="text-3xl font-bold text-gray-900">${total}</p>
+          </div>
+
+          <div className="bg-gray-50 rounded-xl p-4 space-y-3">
+            <div>
+              <p className="text-sm text-gray-500">Contacto de Zelle</p>
+              <p className="text-sm text-gray-500">JOSE GONZALES CARRASCO</p>
+              <p className="text-lg font-semibold text-gray-900">786 575 6456</p>
+            </div>
+            <div>
+              <p className="text-sm text-gray-500">Código de su compra</p>
+              <p className="text-lg font-semibold text-gray-900">{code === 0 ? 'Generando Codigo Por Favor Espere' : code}</p>
+            </div>
+          </div>
+
+          {/* Important notice */}
+          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+            <div className="flex items-start gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-yellow-600 mt-0.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+              </svg>
+              <p className="text-sm text-yellow-800 font-medium">
+                Importante: Debe incluir el código de compra en la descripción de la transferencia, de lo contrario no podremos verificar su pago.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          onClick={()=>handleModalCode()}
+          className="w-full cursor-pointer bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-xl transition-colors"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default CodeModal
+</file>
+
+<file path="src/components/Footer.jsx">
+import LocationIcon from '../assets/images/location.svg'
+import ContactIcon from '../assets/images/contact.svg'
+import { Link } from 'react-router-dom'
+
+const Footer = () => {
+  return (
+    <div className='bg-[#4a4e65] h-70 w-full p-2 flex justify-start items-start flex-col'>
+      <div className='flex justify-center items-center flex-row'>
+        <h3 className='uppercase text-white font-semibold text-[20px] max-md:text-[15px]'>Direccion</h3>
+        <img 
+          src={LocationIcon} 
+          alt="location" 
+          className='h-7 w-7 m-2'
+        />
+      </div>
+      <p className='text-[#bfbfbf] font-sans text-[15px] max-md:text-[12px]'>6ta del oeste entre carretera central y primera del sur</p>
+      <div className='flex justify-center items-center flex-row'>
+        <h1 className='uppercase text-white font-semibold text-[20px] max-md:text-[15px]'>contacto</h1>
+        <img 
+          src={ContactIcon} 
+          alt="contact" 
+          className='h-6 w-6 m-2'
+        />
+      </div>
+      <p className='text-[#bfbfbf] font-sans text-[15px] max-md:text-[12px]'>+53 50219524</p>
+      <span className="text-sm text-indigo-400">La marca del producto esta sujeta a cambios</span>
+      <Link to='/admin'>
+        <p className='text-indigo-400'>Panel de Administrador</p>
+      </Link>
+    </div>
+  )
+}
+
+export default Footer
+</file>
+
+<file path="src/store/CartSlice.js">
+import { create } from "zustand";
+
+// Helper to round a number to 2 decimal places (for money)
+const roundToTwo = (num) => Math.round(num * 100) / 100;
+
+const useCartStore = create((set, get) => ({
+  cart: [],
+  databaseCache: [],
+  popularProducts: [],
+
+  //---------------add to cache
+  addToCache: (product) => {
+    const cache = get().databaseCache;
+    const exists = cache.find((item) => item.$id === product.$id);
+
+    if (!exists) {
+      set({ databaseCache: [...cache, product] });
+    }
+  },
+
+  //---------------add to populars
+  addToPopulars: (product) => {
+    const cache = get().popularProducts;
+    const exists = cache.find((item) => item.$id === product.$id);
+
+    if (!exists) {
+      set({ popularProducts: [...cache, product] });
+    }
+  },
+
+  //-----------------------------add to cart
+  addToCart: (product, quantity = 1) => {
+    const cart = get().cart;
+    const existing = cart.find((item) => item.$id === product.$id);
+    if (existing) {
+      set({
+        cart: cart.map((item) =>
+          item.$id === product.$id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item
+        ),
+      });
+    } else {
+      set({ cart: [...cart, { ...product, quantity }] });
+    }
+  },
+
+  //--------------------------remove from cart
+  removeFromCart: (productId) => {
+    set({ cart: get().cart.filter((item) => item.$id !== productId) });
+  },
+
+  //------------------------increase quantity
+  increaseQuantity: (productId) => {
+    set({
+      cart: get().cart.map((item) =>
+        item.$id === productId
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      ),
+    });
+  },
+
+  //---------------------decrease quantity
+  decreaseQuantity: (productId) => {
+    set({
+      cart: get()
+        .cart.map((item) =>
+          item.$id === productId
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0),
+    });
+  },
+
+  //---------------------get total quantity
+  getTotalQuantity: () => {
+    return get().cart.reduce((total, product) => total + product.quantity, 0);
+  },
+
+  //--------------get total price (rounded to 2 decimal places)
+  getTotalPrice: () => {
+    const total = get().cart.reduce(
+      (sum, product) => sum + product.price * product.quantity,
+      0
+    );
+    return roundToTwo(total); // Round to avoid floating-point errors
+  },
+
+  //-----------------clean cart
+  clearCart: () => set({ cart: [] }),
+}));
+
+export default useCartStore;
+</file>
+
+<file path="src/components/AdminPage.jsx">
+import React from 'react'
+import { useState, useEffect } from 'react';
+import deleteIcon from '../assets/images/delete.png'
+import AuthForm from './AuthForm';
+
+//-------------------appwrite credentials
+import { Query } from 'appwrite';
+import { Client, TablesDB, Databases } from 'appwrite'
+const PROJECT_ID = import.meta.env.VITE_PUBLIC_PROJECT_ID;
+const ENDPOINT = import.meta.env.VITE_PUBLIC_ENDPOINT;
+const DATABASE_ID = import.meta.env.VITE_PUBLIC_DATABASE_ID;
+
+
+
+const AdminPage = () => {
+
+  //---------------------------------appwrite implementation
+  const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+  const databases = new Databases(client);
+  const tablesDB = new TablesDB(client);
+  const[orders,setOrders]=useState([])
+  const[codeToVerify,setCodeToVerify]=useState('')
+
+  const handleCallOrders = async () => {
+    try {
+      const response = await tablesDB.listRows(DATABASE_ID, "orders");
+      const ordersWithWinner = response.rows.map(order=>{
+        if(order.email){
+          const isWinner = Math.random() < 0.01;
+          return{...order, winner: isWinner}
+        }
+        return{...order, winner: false}
+      })
+      setOrders(ordersWithWinner)
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  //------------------------function to verify payment
+
+  const handleVerifyPayment = async (codeToVerify) => {
+    try {
+      const codeNumberFormat = parseInt(codeToVerify)
+      const response = await databases.listDocuments(
+        DATABASE_ID, 
+        'orders', 
+        [Query.equal('code', codeNumberFormat)] 
+      );
+
+      if (response.total > 0) {
+        const targetDocumentId = response.documents[0].$id;
+
+        await databases.updateDocument(
+          DATABASE_ID,
+          'orders',
+          targetDocumentId,
+          { pay: true }
+        );
+
+        console.log('Payment updated successfully');
+        alert('Pago confirmado')
+        setCodeToVerify('')
+        return { success: true };
+      } else {
+        return { success: false, message: 'Código inválido' };
+      }
+    } catch (error) {
+      console.error('Error verifying payment:', error);
+      alert('Error Verificando el pago')
+      return { success: false, message: error.message };
+    }
+  };
+
+  //-------------------------handleDeleteOrder---------------
+
+  const handleDeleteOrder = async (idToDelete) => {
+    try {
+      await databases.deleteDocument(
+        DATABASE_ID,
+        'orders',
+        idToDelete
+      );
+      console.log('Order deleted successfully');
+      alert('Order deleted successfully')
+    } catch (error) {
+      console.error('Error deleting order:', error);
+      alert(`Error: ${error}`)
+    }
+  };
+
+  useEffect(()=>{
+    handleCallOrders()
+  },[])
+
+  //-------------------------------auth verification
+  const[authenticated,setAuthenticated]=useState(false)
+
+
+  return (
+    <>
+    {
+      authenticated ? (
+        <div className='h-screen overflow-y-scroll w-full flex justify-start items-center flex-col'>
+      <div className="flex flex-col mt-5 w-full max-w-sm mx-auto p-6 bg-white rounded-2xl shadow-xl border border-gray-100">
+        {/* Header/Label Section */}
+        <div className="mb-6 text-center">
+          <label 
+            htmlFor="code" 
+            className="block text-lg font-semibold text-gray-800"
+          >
+            Confirmación de Pago
+          </label>
+          <p className="text-sm text-gray-500 mt-1">
+            Introduzca el código recibido para verificar
+          </p>
+        </div>
+
+        {/* Input Group */}
+        <div className="space-y-4">
+          <div className="relative">
+            <input
+              id="code"
+              type="text"
+              placeholder="Ej: 123456"
+              value={codeToVerify}
+              onChange={(e) => setCodeToVerify(e.target.value)}
+              className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 text-center tracking-[0.5em] font-mono focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 outline-none"
+            />
+          </div>
+
+          {/* Action Button */}
+          <button
+            onClick={() => handleVerifyPayment(codeToVerify)}
+            className="w-full py-3.5 px-4 cursor-pointer bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white font-bold rounded-xl shadow-md hover:shadow-lg transform active:scale-[0.98] transition-all duration-300"
+          >
+            Verificar ahora
+          </button>
+        </div>
+
+        {/* Optional Footer/Help text */}
+        <p className="mt-4 text-center text-xs text-gray-400">
+          Verificacion de pago en <span className="text-indigo-500">linea</span>
+        </p>
+      </div>
+      {
+        orders.map((order) => (
+          <div key={order.$id} className="bg-white rounded-xl shadow-md p-6 m-5 w-[90%] mx-auto border border-gray-100">
+            <button onClick={()=>handleDeleteOrder(order.$id)} className='bg-black cursor-pointer h-6.5 w-6.5 rounded-2xl'>
+              <img src={deleteIcon} alt="borrar" />
+            </button>
+            {/* Header */}
+            <div className="flex justify-between items-center mb-4 pb-3 border-b border-gray-200">
+              <h3 className="text-lg font-semibold text-gray-800">Order #{order.code}</h3>
+              <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                order.pay ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+              }`}>
+                {order.pay ? 'Pagado' : 'Pendiente'}
+              </span>
+            </div>
+
+            {/* Shipping Info */}
+            <div className="mb-4 space-y-1">
+              <p className="text-sm text-gray-500"><span className="font-medium">Entregar:</span> {order.receiver}</p>
+              <p className="text-sm text-gray-500"><span className="font-medium">Direccion:</span> {order.address}</p>
+              <p className="text-sm text-gray-500"><span className="font-medium">Movil:</span> {order.movil}</p>
+              <p className="text-sm text-gray-500"><span className="font-medium">Sorteo email:</span> {order.email}</p>
+              <p className='text-sm text-gray-500'><span className={`font-medium ${order.winner ? 'bg-green-300 rounded-2xl' : ''}`}>GANADOR</span>{order.winner ? 'GANADOR' : ''}</p>
+              <p className="text-sm text-gray-500"><span className="font-medium">Total:</span> <span className="font-bold">${order.total}</span></p>
+            </div>
+
+            {/* Products */}
+            <div className="mt-3 pt-3 border-t border-gray-200">
+              <h4 className="text-sm font-medium text-gray-700 mb-3">Products ({JSON.parse(order.products).length})</h4>
+              <div className="space-y-2">
+                {JSON.parse(order.products).map((product, index) => (
+                  <div key={index} className="flex items-center gap-3 bg-gray-50 rounded-lg p-2">
+                    <img 
+                      src={product.image} 
+                      alt={product.name} 
+                      className="w-10 h-10 rounded object-cover"
+                    />
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-gray-800">{product.name}</p>
+                      <p className="text-sm font-medium text-gray-800">${product.price}</p>
+                      <p className="text-sm font-medium text-gray-800">cantidad: {product.quantity}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+      ) : <AuthForm setAuthenticated={setAuthenticated} />
+    }
+    </>
+  )
+}
+
+export default AdminPage
+</file>
+
+<file path="src/constants/products.js">
+import TestImage1 from '../assets/images/productGiveAwway.png'
+import TestImage2 from '../assets/images/product.png'
+
+const products = [
+    {
+        $id: 0,
+        name: 'aceite',
+        price: 1800,
+        category: 'aceites y grasas',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 1,
+        name: 'arroz',
+        price: 1500,
+        category: 'cereales y derivados',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 2,
+        name: 'carne de cerdo',
+        price: 2500,
+        category: 'carnes',
+        disponible: true,
+        image: TestImage1
+    },
+    {
+        $id: 3,
+        name: 'cerveza',
+        price: 2000,
+        category: 'bebidas',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 4,
+        name: 'galletas',
+        price: 1200,
+        category: 'productos de panadería y repostería',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 5,
+        name: 'gelatina',
+        price: 800,
+        category: 'postres y gelatinas',
+        disponible: true,
+        image: TestImage1
+    },
+    {
+        $id: 6,
+        name: 'huevos',
+        price: 3000,
+        category: 'huevos y lácteos',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 7,
+        name: 'jamón',
+        price: 2200,
+        category: 'carnes',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 8,
+        name: 'leche condensada',
+        price: 1600,
+        category: 'huevos y lácteos',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 9,
+        name: 'maizena',
+        price: 900,
+        category: 'harinas y almidones',
+        disponible: true,
+        image: TestImage2
+    },
+    {
+        $id: 10,
+        name: 'mayonesa',
+        price: 1100,
+        category: 'condimentos y salsas',
+        disponible: true,
+        image: TestImage1
+    },
+    {
+        $id: 11,
+        name: 'pollo',
+        price: 2800,
+        category: 'carnes',
+        disponible: true,
+        image: TestImage1
+    },
+    {
+        $id: 12,
+        name: 'sazón completo',
+        price: 950,
+        category: 'condimentos y salsas',
+        disponible: true,
+        image: TestImage1
+    }
+];
+
+
+export default products;
+</file>
+
+<file path="package.json">
+{
+  "name": "store",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.8",
+    "@react-three/fiber": "^9.7.0",
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/three": "^0.185.4",
+    "appwrite": "^26.0.0",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.13.1",
+    "swiper": "^14.5.0",
+    "tailwindcss": "^4.2.1",
+    "three": "^0.185.1",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "vite": "^7.3.1"
+  }
+}
+</file>
+
+<file path="src/components/Scene.jsx">
+import React, { useState, useEffect, useRef, Suspense } from 'react' 
+import { Canvas } from '@react-three/fiber'
+import gsap from 'gsap'
+import Model1 from './Model1'
+import Model2 from './Model2'
+import Icon1 from '../assets/images/Minimalistic-icon-1.png'
+import Icon2 from '../assets/images/Minimalistic-icon-2.png'
+import Icon3 from '../assets/images/Minimalistic-icon-3.png'
+import Geometry1 from './PlaneMaterials/Geometry1'
+import Geometry2 from './PlaneMaterials/Geometry2'
+import Geometry3 from './PlaneMaterials/Geometry3'
+import Geometry4 from './PlaneMaterials/Geometry4'
+import Geometry5 from './PlaneMaterials/Geometry5'
+import LoadingImage from '../assets/images/LoadingImage.png'
+import { Float, useProgress } from '@react-three/drei'
+import CardScene from './CardScene'
+
+const Scene = () => {
+
+  //----------------array de subtitulos
+
+  const promoSubtitles = ['los envios se entregan en menos de 24 horas', 'metodo de pago sencillo y rapido por zelle', 'atencion al cliente para su tranquilidad' ]
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => 
+
+        prevIndex === promoSubtitles.length - 1 ? 0 : prevIndex + 1
+      );
+    }, 5000);
+
+
+    return () => clearInterval(interval);
+  }, [promoSubtitles.length]);
+
+  //-------------------------adjust size and position for screen sizes
+
+  const [activeModel] = useState(() => (Math.random() > 0.5 ? 'model1' : 'model2'))
+
+  const adjustScreen = () => {
+    let screenScale = null;
+    let screenPosition = [0, -19, -26];
+    let rotation = [0.3, 0.5, 0];
+
+    if(window.innerWidth < 768){
+      screenScale = [17, 17, 17]
+    }
+    else{
+      screenScale = [19, 19, 19]
+    }
+
+    return [screenScale, screenPosition, rotation]
+  }
+
+
+  const [ModelScale, ModelPosition, Modelrotation] = adjustScreen()
+
+
+  //-------------------array for the cards
+  const cards = [
+    {
+      id: 0,
+      icon: Icon1,
+      title: 'rapidez',
+      subtitle: 'los envios se entregan en menos de 24 horas',
+    },
+    {
+      id: 1,
+      icon: Icon2,
+      title: 'pago',
+      subtitle: 'metodo de pago sencillo y rapido por zelle',
+    },
+    {
+      id: 2,
+      icon: Icon3,
+      title: 'seguridad',
+      subtitle: 'atencion al cliente para su tranquilidad',
+    }
+  ]
+
+  //--------------------------Animation code for the cards
+
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const cards = gsap.utils.toArray(containerRef.current.children);
+    if (!cards.length) return;
+
+    const tl = gsap.timeline({ repeat: -1 });
+
+    cards.forEach((card, i) => {
+      tl.to(card, {
+        x: -100,
+        duration: 1,
+        ease: 'power2.out',
+      })
+
+      .to({}, { duration: 0.5 })  // pause while shifted left
+
+      .to(card, {
+        x: 0,
+        duration: 1,
+        ease: 'power2.in',
+      });
+
+      if (i < cards.length - 1) {
+        tl.to({}, { duration: 0.6 });
+      }
+    });
+
+    tl.to({}, { duration: 1 });
+
+    return () => tl.kill();
+  }, []);
+
+  //------------------------------3d model loading logic
+
+  const { progress, active } = useProgress();
+  const [showCanvas, setShowCanvas] = useState(false);
+  useEffect(() => {
+    if (!active) {
+      // Small delay to prevent flicker
+      const timer = setTimeout(() => setShowCanvas(true), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [active]);
+
+
+  return (
+    <div className='h-120 w-full overflow-visible flex flex-row justify-center items-center'>
+
+      <div className='h-full w-[50%] max-md:w-full relative flex justify-center items-center'>
+        <h3 className='uppercase absolute top-0 text-center text-[70px] max-md:text-[60px] hidden max-md:block font-extrabold text-[#535353] opacity-60'>rapidez <br /> <span className='text-transparent bg-clip-text bg-linear-to-r from-[#246ae3] to-[#8af7e1]'>seguridad</span> <br /> eficiencia <br /> <span className='text-transparent bg-clip-text bg-linear-to-r from-[#246ae3] to-[#8af7e1]'>ofertas</span> <br /></h3>
+        {!showCanvas ? (
+          <div className='w-full h-full flex flex-col justify-center items-center relative'>
+            <p className='text-[15px] font-semibold text-[#535353]'>Cargando...</p>
+          </div>
+        ) : (
+          <Canvas className='w-[50%] max-md:w-full'>
+            <directionalLight position={[5, 5, 5]} intensity={2} />
+            <pointLight position={[-5, 2, -5]} intensity={1.5} color="blue" /> 
+            <ambientLight intensity={2} />
+            <Float speed={5} floatIntensity={.5} rotationIntensity={.5}>
+              <Geometry1 />
+              <Geometry2 />
+              <Geometry3 />
+              <Geometry4 />
+              <Geometry5 />
+            </Float>
+
+            <Suspense fallback={null}>
+              {activeModel === 'model1' ? (
+                <Model1 position={ModelPosition} scale={ModelScale} rotation={Modelrotation} />
+              ) : (
+                <Model2 position={ModelPosition} scale={ModelScale} rotation={Modelrotation} />
+              )}
+            </Suspense>
+          </Canvas>
+        )}
+      </div>
+
+      <div ref={containerRef} className='hidden md:flex h-full w-full sm:w-[50%] flex-col justify-center items-center p-4 gap-4'>
+        {/* Card Component Pattern */}
+        {cards.map((card) => (
+          <CardScene key={card.id} card={card} />
+        ))}
+
+      </div>
+    </div>
+  )
+}
+
+
+
+export default Scene
+</file>
+
+<file path="src/components/ProductCard.jsx">
+import useCartStore from "../store/CartSlice"
+import CartIcon from '../assets/images/cart.png'
+import { Link } from "react-router-dom"
+
+const ProductCard = ({ product }) => {
+
+  const addToCart = useCartStore(state=>state.addToCart) 
+
+  return ( 
+    <div className="w-full h-auto bg-white p-3 flex flex-col items-center gap-1 rounded-3xl border border-gray-300 shadow-md hover:shadow-xl transition-shadow duration-300">
+      <Link 
+        to={'/details'}
+        state={{ product }}
+      >
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-40 md:h-50 object-fill rounded-2xl"
+        />
+      </Link>
+      <div className="flex flex-col gap-3 w-full text-center">
+        <h3 className="text-2xl font-semibold text-gray-900 truncate">{product.name}</h3>
+        <span className="text-[12px] text-[#808080]">{product.category}</span>
+        <span className="text-lg font-bold text-green-600">USD {product.price}</span>
+      </div>
+      <button
+        onClick={() => addToCart(product)}
+        className="w-full max-md:text-[12px] max-sm:text-[10px] h-12 flex justify-center items-center bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white rounded-xl font-medium max-md:font-sans shadow-md transition duration-500 active:scale-95 cursor-pointer"
+      >
+        Añadir al carrito
+        <img src={CartIcon} className="h-5 w-5 ml-2" />
+      </button>
+    </div>
+  )
+}
+
+
+export default ProductCard
+</file>
+
+<file path="src/components/Search.jsx">
+import React, { useState } from 'react';
+import SearchIcon from '../assets/images/search.png';
+import Burger from '../assets/images/burgerMenu.png';
+
+const Search = ({ category, setCategory, setSearch, search, handleCallBySearchName }) => {
+
+  const categories = [
+    'todo',
+    'bebidas',
+    'aseo',
+    'confituras',
+    'micelaneas',
+  ];
+
+  return (
+    <nav className="w-full bg-[#4a4e65] shadow-sm border-b border-gray-200 sticky top-0 z-50 rounded-full mt-3 ml-2 mr-2 font-sans px-2 sm:px-4">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
+
+          {/* SEARCH & CATEGORY GROUP - takes full width on mobile */}
+          <div className="flex-1 flex items-center min-w-0">
+            {/* Category Dropdown */}
+            <div className="relative shrink-0">
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="h-10 appearance-none bg-yellow-300 border border-gray-200 text-gray-700 pl-3 pr-7 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer"
+              >
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 text-xs">
+                ▼
+              </div>
+            </div>
+
+            {/* Search Input + Button */}
+            <div className="relative flex-1 flex items-center min-w-0">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <img 
+                  src={SearchIcon} 
+                  alt="search" 
+                  className="w-4 h-4 object-contain opacity-60" 
+                />
+              </div>
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="block w-full h-10 pl-10 pr-3 py-2 border border-l-0 border-gray-200 bg-gray-100 rounded-r-md focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm transition-all"
+                placeholder="buscar..."
+              />
+              <button 
+                onClick={() => handleCallBySearchName(search)}
+                className="bg-yellow-300 rounded-full p-2 cursor-pointer ml-2 shrink-0 hover:scale-105 transition-transform"
+              >
+                <img 
+                  src={SearchIcon} 
+                  alt="buscar" 
+                  className="h-5 w-5"
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* LOGO - hidden on mobile, visible from sm/medium up */}
+          <div className="hidden sm:flex shrink-0 items-center ml-2">
+            <p className="text-xl md:text-2xl uppercase font-extrabold tracking-tighter text-[#d9d9d9] cursor-pointer whitespace-nowrap">
+              envios<span className="text-transparent bg-clip-text bg-linear-to-r from-[#246ae3] to-[#8af7e1]">placetas</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Search;
+</file>
+
+<file path="src/components/Cart.jsx">
+import useCartStore from "../store/CartSlice"
+import CartCard from "./CartCard"
+import Delete from '../assets/images/delete.png'
+import Arrow from '../assets/images/right.png'
+import WhiteWaves from '../assets/images/whiteWaves.svg'
+import blob from '../assets/images/blob.svg'
+import Hand from '../assets/images/hand.png'
+import productGiveAway from '../assets/images/productGiveAwway.png'
+import { useState, useEffect } from "react"
+import CodeModal from "./CodeModal"
+
+//-------------------appwrite credentials
+import { Client, TablesDB, Databases } from 'appwrite'
+const PROJECT_ID = import.meta.env.VITE_PUBLIC_PROJECT_ID;
+const ENDPOINT = import.meta.env.VITE_PUBLIC_ENDPOINT;
+const DATABASE_ID = import.meta.env.VITE_PUBLIC_DATABASE_ID;
+
+const Cart = () => {
+
+  const cart = useCartStore(state=>state.cart)
+  const clearCart = useCartStore(state=>state.clearCart)   
+  const getTotalPrice = useCartStore(state=>state.getTotalPrice)
+  const getTotalQuantity = useCartStore(state=>state.getTotalQuantity)
+  const[giveAwayModal,setGiveAwayModal]=useState(false)
+  const[email,setEmail]=useState('')
+  const[address,setAddress]=useState('')
+  const[destinatario,setDestinatario]=useState('')
+  const[movil,setMovil]=useState('')
+  const[total,setTotal]=useState(0)
+  const[totalQuantity,setTotalQuantity]=useState(0)
+  const[modal,setModal]=useState(false)
+  const[modalCode,setModalCode]=useState(false)
+  const[codeGeneratedRandom,setCodeGeneratedRandom]=useState(0)
+
+
+  useEffect(()=>{
+    setTotal(getTotalPrice())
+    setTotalQuantity(getTotalQuantity())
+  },[cart])
+
+
+  const handleModal = () => {
+    setModal(prev => !prev);
+  }
+
+  const  handleCodeModal = () => {
+    setModalCode(prev => !prev)
+  }
+
+  //-----------------------------------handle insert order
+
+  const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+  const databases = new Databases(client);
+  const tablesDB = new TablesDB(client);
+
+
+  const handleInsertOrder = async (address, destinatario, total, movil, email) => {
+    if (!address || !destinatario) {
+      alert('Defina una dirección y un destinatario');
+      return null;
+    }
+    try {
+      const newCode = Math.floor(100000 + Math.random() * 900000);
+      const response = await databases.createDocument(DATABASE_ID, "orders", 'unique()', {
+        address: address,
+        receiver: destinatario,
+        products: JSON.stringify(cart),
+        code: newCode,
+        movil: movil,
+        email: email ,
+        total,
+      });
+
+      setCodeGeneratedRandom(newCode);
+      console.log('Order created:', response);
+      return response;
+
+    } catch (error) {
+      console.error('Order creation failed:', error);
+      throw error;
+    }
+  };
+
+  const checkoutFunction = async (address, destinatario, total, movil, email) => {
+    try {
+      const result = await handleInsertOrder(address, destinatario, total, movil, email);
+      if (result) {
+        handleModal();
+        handleCodeModal();
+      }
+    } catch (error) {
+      console.error('Checkout failed:', error);
+    }
+  };
+
+  //-----------------------give away modal 
+
+  const handleGiveAwayModal = () => {
+    setGiveAwayModal(prev=>!prev)
+  }
+
+  return (
+    <div className="h-screen w-full flex flex-col items-center overflow-y-auto mt-5 space-y-4 px-2">
+         
+      {modal ? (
+        <div className={`modal fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 overflow-hidden bg-white rounded-3xl shadow-lg w-[40%] max-md:w-[90%] ${giveAwayModal ? '' : 'overflow-y-scroll'} max-h-[90vh] p-8 flex flex-col gap-6`}>
+          {
+            !giveAwayModal ? (
+              <img 
+                src={Hand} 
+                alt="hand"
+                className="h-8 w-8 absolute top-0 left-1/2 ml-10 mt-2 z-100" 
+                style={{ 
+                  animation: 'peekAndWave 4s ease-in-out infinite'
+                }}
+              />
+            ) : ''
+          }
+          <button
+            onClick={()=>handleGiveAwayModal()} 
+            className="absolute top-0 left-1/2 rounded-full cursor-pointer z-70"
+          >
+            <img 
+              src={Arrow} 
+              alt="arrow"
+              className={`h-12 w-10 ${giveAwayModal ? 'rotate-270' : 'rotate-90'} transition-all duration-500`} 
+            />
+          </button>
+          <div className={`giveAwayModal-modal flex flex-col justify-start items-start border border-gray-500 bg-linear-to-tr from-[#5289e7] to-[#65f8d8] z-60 absolute w-full ${giveAwayModal ? 'h-full' : 'h-0'} top-0 left-0 transition-all duration-500 ${giveAwayModal ? '' : 'rounded-b-full transition-all duration-500'}`}>
+            {
+              giveAwayModal ? (
+                <>
+                  <img
+                    className={`absolute top-0 w-full rotate-180 ${giveAwayModal ? 'opacity-100' : 'opacity-0'} transition-all duration-500`}
+                    src={WhiteWaves} 
+                    alt="waves" 
+                  />
+                  <label htmlFor="email" className="text-[25px] font-semibold text-[#ffffff] mt-30 ml-10">Correo</label>
+                  <p className="font-sans text-[15px] ml-10 text-white">
+                    introduce tu correo para participar en el sorteo
+                  </p>
+                  <input
+                    id="email" 
+                    type="text" 
+                    placeholder="Correo"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="resize-none border-2 border-white rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition w-[80%] ml-10 mr-10"
+                  />
+                  <div className="w-full flex flex-col justify-center items-center">
+                    <img 
+                      src={blob} 
+                      alt="blob"
+                      className="absolute h-75 w-75 rotate-12 pointer-events-none" 
+                    />
+                    <img 
+                      src={productGiveAway} 
+                      alt="product image"
+                      className="h-55 w-55 -rotate-15" 
+                    />
+                    <img 
+                      src={productGiveAway} 
+                      alt="product image"
+                      className="absolute h-55 w-55 -rotate-55" 
+                    />
+                  </div>
+                  <div className="w-full flex justify-center items-center">
+                    <button 
+                      className="checkout-btn mb-2 cursor-pointer w-fit min-w-50 max-w-xl p-4 bg-linear-to-r from-[#5289e7] to-[#65f8d8] border border-white hover:from-[#65f8d8] hover:to-[#5289e7] text-white rounded-2xl shadow transition duration-500"
+                      onClick={()=>checkoutFunction(address, destinatario, total, movil, email)}
+                    >
+                      <p className="uppercase text-[20px] font-bold">Terminar compra</p>
+                    </button>
+                  </div>
+                </>
+              ) : ''
+            }
+          </div>
+          <button 
+            onClick={()=>handleModal()}
+            className="self-end cursor-pointer bg-red-500 hover:bg-red-600 text-white rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md transition"
+            aria-label="Close modal"
+          >
+            <img src={Delete} alt="close" className="w-5 h-5"/>
+          </button>
+
+          <div className="flex justify-between items-center text-gray-700 font-semibold text-lg">
+            <span>Total de productos</span>
+            <span>{totalQuantity}</span>
+          </div>
+
+          <div className="flex justify-between items-center text-gray-700 font-semibold text-lg">
+            <span>Total a pagar</span>
+            <span className="text-green-600 font-bold text-xl">${total}</span>
+          </div>
+
+          <label htmlFor="address" className="text-sm font-medium text-gray-600">
+            Introduzca dirección de entrega
+          </label>
+
+          <textarea 
+            id="address" 
+            name="address"
+            className="resize-none shrink-0 border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+            rows={4}
+            placeholder="Dirección completa"
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+          ></textarea>
+          <label htmlFor="destinatario" className="text-sm font-medium text-gray-600">Introduzca nombre del destinatario</label>
+          <input
+            id="destinatario" 
+            type="text" 
+            placeholder="Destinatario"
+            value={destinatario}
+            onChange={(e) => setDestinatario(e.target.value)}
+            className="resize-none border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+          />
+
+          <label htmlFor="movil" className="text-sm font-medium text-gray-600">Movil del Destinatario</label>
+          <input
+            id="movil" 
+            type="text" 
+            placeholder="000-000-0000"
+            value={movil}
+            onChange={(e) => setMovil(e.target.value)}
+            className="resize-none border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+          />
+          <button 
+            onClick={()=>checkoutFunction( address, destinatario, total, movil, email )}
+            className="mt-4 cursor-pointer bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white font-semibold rounded-lg py-3 shadow-lg transition duration-500"
+          >
+            Comprar
+          </button>
+        </div>
+      ): ''}
+
+      {
+        modalCode ? (
+          <CodeModal total={total} code={codeGeneratedRandom} setModalCode={setModalCode} />
+        ) : ''
+      }
+
+      <div className='border border-[#545454] rounded-2xl bg-[#f1f1f1] mb-5 h-full w-full flex flex-col justify-start items-center overflow-y-scroll'>
+      {cart.length > 0 ? (
+        cart.map((item) => (
+          <CartCard 
+            key={item.$id} 
+            item={item} 
+          />
+        ))
+      ) : (
+        <p className="text-gray-500 text-lg mt-10">Carrito Vacio</p>
+      )}
+      </div>
+
+      {
+        cart.length > 0 ? (
+          <button 
+            className="checkout-btn mb-2 cursor-pointer w-full max-w-xl p-4 bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white rounded-2xl shadow transition duration-500"
+            onClick={()=>handleModal()}
+          >
+            <p className="uppercase text-[20px] font-bold">Comprar</p>
+          </button>
+        ) : ''
+      }
+    </div>
+  )
+}
+
+
+
+export default Cart
+</file>
+
+<file path="src/components/NavBar.jsx">
+import { Link } from "react-router-dom"
+import CartIcon from '../assets/images/cart.png'
+import useCartStore from "../store/CartSlice"
+import Shop from '../assets/images/shop.png'
+import NewLogo from '../assets/images/logo-3d.png'
+
+const NavBar = () => {
+
+  const quantity = useCartStore(state => state.cart.reduce((total, product) => total + product.quantity, 0))
+
+  return ( 
+    <nav className="top-0 left-0 w-full bg-[#4a4e65] h-16 sm:h-20 flex items-center justify-between px-4 sm:px-6 z-50">
+      <Link to="/" className="flex items-center gap-1 sm:gap-2">
+        <div className="bg-yellow-300 h-10 sm:h-12 w-10 sm:w-12 rounded-full flex justify-center items-center shrink-0">
+          <img 
+            src={Shop}
+            alt="shop icon" 
+            className="h-6 sm:h-8 w-6 sm:w-8 object-cover rounded-full"
+          />
+        </div>
+        <p className="font-bold text-sm sm:text-[20px] text-[#d9d9d9] hidden sm:block">
+          Tienda
+        </p>
+      </Link>
+
+      {/* CENTER: Logo + "SuperMM" */}
+        <div className="flex flex-col relative">
+          <img 
+            src={NewLogo} 
+            alt="Logo" 
+            className="h-10 max-md:h-8 w-15 max-md:w-15"
+          />
+          <p className="uppercase text-[10px] text-white font-semibold">Cybertienda</p>
+          <div className="h-10 w-10 absolute backdrop-blur-xs -left-5 -top-1 rounded-full shadow-lg border border-white/20">
+
+          </div>
+        </div>
+      {/* RIGHT: Cart icon + "Carrito" text + badge */}
+      <Link 
+        to="/cart" 
+        className="flex items-center gap-1 sm:gap-2 relative"
+      >
+        <p className="font-bold text-sm sm:text-[20px] text-[#d9d9d9] hidden sm:block">
+          Carrito
+        </p>
+        <div className="bg-yellow-300 h-10 sm:h-12 w-10 sm:w-12 rounded-full flex justify-center items-center shrink-0">
+          <img 
+            src={CartIcon} 
+            alt="cart icon"
+            className="h-6 sm:h-8 w-6 sm:w-8 object-cover rounded-full" 
+          />
+        </div>
+        <div className="absolute -top-1 sm:-top-2 -right-1 sm:-right-2 bg-yellow-300 rounded-full h-5 sm:h-6 w-5 sm:w-6 flex justify-center items-center">
+          <p className="text-xs sm:text-[20px] font-bold">{quantity}</p>
+        </div>
+      </Link>
+    </nav>
+  )
+}
+
+export default NavBar
+</file>
+
+<file path="src/App.jsx">
+import './App.css'
+import { useState, useEffect, useRef } from 'react'
+import { clsx } from 'clsx'
+import NavBar from './components/NavBar'
+import Shop from './components/Shop'
+import MainBanner from './components/MainBanner'
+import Scene from './components/Scene'
+import Marquee from './components/Marquee'
+import MostPopular from './components/MostPopular'
+import Cart from './components/Cart'
+import Search from './components/Search'
+import AdminPage from './components/AdminPage'
+import Footer from './components/Footer'
+import DetailsPage from './components/DetailsPage'
+import CartIcon from './assets/images/cart.png'
+import Categorysection from './components/Categorysection'
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link
+} from "react-router-dom";
+import useCartStore from './store/CartSlice'
+
+//-------------------appwrite credentials
+import { Client, Query, TablesDB } from 'appwrite'
+const PROJECT_ID = import.meta.env.VITE_PUBLIC_PROJECT_ID;
+const ENDPOINT = import.meta.env.VITE_PUBLIC_ENDPOINT;
+const DATABASE_ID = import.meta.env.VITE_PUBLIC_DATABASE_ID;
+
+function App() {
+
+  const addToCache = useCartStore((state)=>state.addToCache)
+  const addToPopulars = useCartStore((state)=>state.addToPopulars) 
+  const quantity = useCartStore(state => state.cart.reduce((total, product) => total + product.quantity, 0))
+  const [category, setCategory] = useState('todo');
+  const[search,setSearch]=useState('')
+
+  //------------------------gandle call rows by search name
+
+  const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+  const tablesDB = new TablesDB(client);
+
+  //----------------------------call products by search name
+  const handleCallBySearchName = async (search) => {
+    try {
+      const response = await tablesDB.listRows(DATABASE_ID, "products", [
+        Query.startsWith("name", search), 
+      ]);
+  
+      const newRows = response.rows;
+      newRows.forEach((product) => {
+        addToCache(product);
+        console.log(product);
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+
+  //------------------------------call most popular products
+  const handleCallPopulars = async () => {
+    try {
+      const response = await tablesDB.listRows(DATABASE_ID, "products", [
+        Query.equal("popular", true),
+      ]);
+
+      const newRows = response.rows;
+      newRows.forEach((product) => {
+        addToPopulars(product);
+        console.log(product);
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+
+  return (
+    <section className='main-wrapper h-screen w-full flex flex-col justify-center items-center'>
+      <Router>
+        <Routes>
+          <Route 
+            path='/'
+            element={
+              <>
+                <div className='overflow-y-scroll w-full'>
+                  <NavBar />
+                  <button className={clsx('h-15 w-15 m-5 mr-8 rounded-full border border-white absolute z-100 bg-yellow-300 flex justify-center items-center cursor-pointer bottom-0 right-0 transition-all duration-100 ease-in-out')}>
+                    <Link to='/cart'>
+                      <img 
+                        src={CartIcon}
+                        alt="cart icon"
+                        className='object-contain h-10 w-10 z-50' 
+                      />
+                      <div className='bg-yellow-300 h-8 w-8 absolute -top-3 -right-3 rounded-full flex justify-center items-center'>
+                        <p className='font-bold text-[15px]'>{quantity}</p>
+                      </div>
+                    </Link>
+                  </button>
+                  <Search category={category} setCategory={setCategory} setSearch={setSearch} search={search} handleCallBySearchName={handleCallBySearchName} />
+                  <MainBanner />
+                  <Scene />
+                  <Marquee />
+                  <Categorysection />
+                  <MostPopular handleCallPopulars={handleCallPopulars} />
+                  <Shop category={category} search={search} />
+                  <Footer />
+                </div>
+              </>
+            }
+          />
+          <Route 
+            path='/cart'
+            element={
+              <>
+                <NavBar />
+                <Cart />
+              </>
+            }
+          />
+          <Route 
+            path='/admin'
+            element={
+              <>
+                <NavBar />
+                <AdminPage />
+              </>
+            }
+          />
+          <Route 
+            path='/details'
+            element={
+              <>
+                <NavBar />
+                <DetailsPage />
+              </>
+            }
+          />
+        </Routes>
+      </Router>
+    </section>
+  )
+}
+
+
+
+export default App
+</file>
+
+<file path="src/components/Shop.jsx">
+import ProductCard from "./ProductCard"
+import { useEffect, useState } from "react"
+import { Client, TablesDB, Query } from "appwrite"
+import useCartStore from "../store/CartSlice";
+import { useMemo } from "react";
+import Waves from '../assets/images/wave.svg'
+import products from '../constants/products'
+//-----------------appwrite credentials
+
+const PROJECT_ID = import.meta.env.VITE_PUBLIC_PROJECT_ID;
+const ENDPOINT = import.meta.env.VITE_PUBLIC_ENDPOINT;
+const DATABASE_ID = import.meta.env.VITE_PUBLIC_DATABASE_ID;
+
+const Shop = ({ category, search }) => {
+
+  //------------------------states
+  const databaseCache = useCartStore((state)=>state.databaseCache)
+  const addToCache = useCartStore((state)=>state.addToCache)
+  const [offset, setOffset] = useState(0);
+  const LIMIT = 10;
+
+  //------------------------appwrite database code
+
+  const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+  const tablesDB = new TablesDB(client);
+  
+  const handleCallRows = async (currentOffset = offset) => {
+    try {
+      const response = await tablesDB.listRows(
+        DATABASE_ID, 
+        "products", 
+        [
+          Query.limit(LIMIT),
+          Query.offset(currentOffset) 
+        ]
+      );
+
+      const newRows = response.rows;
+      if (newRows.length > 0) {
+        newRows.forEach(product => addToCache(product));
+      }
+    } catch (error) {
+      console.error(error);
+    } 
+  };
+
+
+
+  //----------------------pagination function
+  const handlePagination = () => {
+    const nextOffset = offset + LIMIT;
+    setOffset(nextOffset);       
+    handleCallRows(nextOffset);   
+  };
+
+  //-------------------handle call rows by category
+
+  const handleCallByCategory = async (selectedCategory) => {
+    try {
+      const response = await tablesDB.listRows(DATABASE_ID, "products", [
+        Query.equal("category", selectedCategory), 
+      ]);
+
+      const newRows = response.rows;
+      newRows.forEach((product) => {
+        addToCache(product);
+        console.log(product);
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleCategory = async (category) => {
+    await handleCallByCategory(category);
+  };
+
+  //--------------------use effect 
+
+  useEffect(()=>{
+    handleCategory(category)
+  },[category])
+  
+  useEffect(() => {
+    if(databaseCache.length === 0){
+      handleCallRows(0); 
+    }
+  }, []);
+
+
+  //--------------------use memo
+  const filteredProducts = useMemo(() => {
+    const categoryFiltered =
+      category === "todo"
+        ? databaseCache
+        : databaseCache.filter((item) => item.category === category);
+
+    return categoryFiltered.filter((item) =>
+      item.name.toLowerCase().includes(search.toLowerCase()),
+    );
+  }, [category, search, databaseCache]);
+
+
+  return (
+    <div className="w-full min-h-screen relative overflow-y-auto py-5 mx-auto flex flex-col">
+
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-4 z-10">
+        {filteredProducts.length != 0 ? filteredProducts.map(product => (
+          product.disponible ? (
+            <ProductCard 
+              key={product.$id}
+              product={product}
+              className="w-full transform hover:scale-105 transition-transform duration-300 shadow-lg rounded-lg bg-white"
+            />
+          ) : ''
+        )) : <p className="text-blue-400 text-[20px] relative">Cargando...</p>}
+      </div>
+
+      <div className="flex justify-center py-5 z-10">
+        <button onClick={()=>handlePagination()} className="bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white py-3 rounded-xl font-medium shadow-md transition duration-500 active:scale-95 cursor-pointer h-12.5 w-80">
+          Cargar Mas...
+        </button>
+      </div>
+      <img 
+        src={Waves} 
+        alt="waves" 
+        className="absolute bottom-0 w-full"
+      />
+    </div>
+
+  )
+}
+
+export default Shop
+</file>
+
+</files>

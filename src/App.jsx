@@ -13,6 +13,7 @@ import AdminPage from './components/AdminPage'
 import Footer from './components/Footer'
 import DetailsPage from './components/DetailsPage'
 import CartIcon from './assets/images/cart.png'
+import Categorysection from './components/Categorysection'
 import {
   BrowserRouter as Router,
   Routes,
@@ -102,6 +103,7 @@ function App() {
                   <MainBanner />
                   <Scene />
                   <Marquee />
+                  <Categorysection />
                   <MostPopular handleCallPopulars={handleCallPopulars} />
                   <Shop category={category} search={search} />
                   <Footer />
