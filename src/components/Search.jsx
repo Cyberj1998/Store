@@ -17,7 +17,6 @@ const Search = ({ category, setCategory, setSearch, search, handleCallBySearchNa
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
 
-          {/* SEARCH & CATEGORY GROUP - takes full width on mobile */}
           <div className="flex-1 flex items-center min-w-0">
             {/* Category Dropdown */}
             <div className="relative shrink-0">

@@ -36,7 +36,7 @@ function App() {
   const [category, setCategory] = useState('todo');
   const[search,setSearch]=useState('')
 
-  //------------------------gandle call rows by search name
+  //------------------------handle call rows by search name
 
   const client = new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
   const tablesDB = new TablesDB(client);
@@ -103,7 +103,7 @@ function App() {
                   <MainBanner />
                   <Scene />
                   <Marquee />
-                  <Categorysection />
+                  <Categorysection setCategory={setCategory} category={category} />
                   <MostPopular handleCallPopulars={handleCallPopulars} />
                   <Shop category={category} search={search} />
                   <Footer />

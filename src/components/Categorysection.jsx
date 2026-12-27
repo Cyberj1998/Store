@@ -14,7 +14,7 @@ import 'swiper/css/navigation';
 import { EffectCoverflow, Navigation } from 'swiper/modules';
 
 //--------------------Categorias
-const Categorysection = () => {
+const Categorysection = ({ setCategory, category }) => {
   const categoriesArray = [
     { id: 0, name: 'aseo', image: CategoryCardAseo },
     { id: 1, name: 'bebidas', image: CategoryCardBebidas },
@@ -39,8 +39,33 @@ const Categorysection = () => {
     setWidth(window.innerWidth)
   },[window.innerWidth])
 
+  //------------------------handle category from the button
+
+  const[categoryFromHighlight, setCategoryFromHighlight]=useState('todo')
+
+  useEffect(()=>{
+    if(activeIndex == 0){
+      setCategoryFromHighlight('aseo')
+    }else if(activeIndex == 1){
+      setCategoryFromHighlight('bebidas')
+    }else if(activeIndex == 2){
+      setCategoryFromHighlight('confituras')
+    }else if(activeIndex == 3){
+      setCategoryFromHighlight('micelaneas')
+    }
+  },[activeIndex])
+
+  const handleCategoryFromButton = () =>{
+    setCategory(categoryFromHighlight)
+  }
+
   return (
-    <div className="bg-gray-200 h-100 max-md:h-80 w-full flex justify-center items-center relative">
+    <div className="bg-gray-200 h-120 max-md:h-80 w-full flex flex-col justify-center items-center relative">
+      <button onClick={()=>handleCategoryFromButton()} className="bg-linear-to-r from-[#5289e7] to-[#65f8d8] hover:from-[#65f8d8] hover:to-[#5289e7] text-white py-3 rounded-xl font-medium shadow-md flex justify-center items-center transition duration-500 active:scale-95 cursor-pointer h-12.5 w-80">
+        <h3 className="text-2xl" >
+          {categoryFromHighlight}
+        </h3>
+      </button>
       <Swiper
         className="mySwiper w-4/5 h-96 border-2 border-amber-300 z-50"
         effect={"coverflow"}
@@ -67,6 +92,7 @@ const Categorysection = () => {
         {categoriesArray.map((category) => (
           <SwiperSlide key={category.id} className="category-swiper-slide z-100"> 
             <CategoryCard
+              setCategory={setCategory}
               name={category.name}
               image={category.image}
             />
